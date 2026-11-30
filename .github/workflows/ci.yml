@@ -31,7 +31,7 @@ jobs:
       with:
         java-version: ${{matrix.java}}
         distribution: temurin
-    - uses: sbt/setup-sbt@v1.5.15
+    - uses: sbt/setup-sbt@v1.5.16
     - uses: coursier/cache-action@v9.0.1
     - if: ${{ matrix.scala == 'latest' }}
       run: sbt -v
@@ -60,7 +60,7 @@ jobs:
       with:
         java-version: 21
         distribution: temurin
-    - uses: sbt/setup-sbt@v1.5.15
+    - uses: sbt/setup-sbt@v1.5.16
     - uses: actions/setup-node@v7.1.0
       with:
         node-version: 26
@@ -83,7 +83,7 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
-    - uses: sbt/setup-sbt@v1.5.15
+    - uses: sbt/setup-sbt@v1.5.16
     - uses: actions/checkout@v7.0.1
     - name: Install pandoc
       run: ./.github/install_pandoc.sh
