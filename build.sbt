@@ -322,6 +322,6 @@ lazy val specs2 = Def.setting(
 
 inThisBuild(
   Seq(
-    scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "0.6.31"
+    scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "0.6.32"
   )
 )
