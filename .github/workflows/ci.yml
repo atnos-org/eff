@@ -61,7 +61,7 @@ jobs:
         java-version: 21
         distribution: temurin
     - uses: sbt/setup-sbt@v1.5.16
-    - uses: actions/setup-node@v7.1.0
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version: 26
     - uses: coursier/cache-action@v9.0.1
