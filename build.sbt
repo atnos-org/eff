@@ -178,7 +178,6 @@ lazy val commonSettings = Def.settings(
       hash()
     )
   },
-  (Compile / doc / scalacOptions) := (Compile / doc / scalacOptions).value.filter(_ != "-Xfatal-warnings"),
 ) ++ warnUnusedImport ++ prompt
 
 lazy val lazyValVarHandle = Def.settings(
@@ -232,7 +231,6 @@ lazy val commonJvmSettings = Def.settings(
   libraryDependencies ++= specs2.value,
   Test / fork := true,
   Global / cancelable := true,
-  Test / scalacOptions ~= (_.filterNot(_ == "-Xfatal-warnings")),
 )
 
 lazy val commonNativeSettings = Def.settings(
