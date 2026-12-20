@@ -10,12 +10,6 @@ workflows:
         - 'coursier/cache-action@v9.0.1'
         - 'jamesives/github-pages-deploy-action@v4.9.0'
         - 'sbt/setup-sbt@v1.5.16'
-    '.github/workflows/doc.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'actions/github-script@v9.0.0'
-        - 'actions/setup-java@v6.3.0'
-        - 'coursier/cache-action@v9.0.1'
-        - 'sbt/setup-sbt@v1.5.16'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
@@ -27,11 +21,6 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/github-script@v9.0.0':
-        ref: 'v9.0.0'
-        commit: 'sha1-3a2844b7e9c422d3c10d287c895573f7108da1b3'
-        owner_id: 44036562
-        repo_id: 205262760
     'actions/setup-java@v6.3.0':
         ref: 'v6.3.0'
         commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
