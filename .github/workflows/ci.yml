@@ -77,7 +77,6 @@ jobs:
     - wasm
     timeout-minutes: 30
     runs-on: ubuntu-latest
-    if: ${{ github.repository_owner == 'atnos-org' && github.ref == 'refs/heads/master' && github.event_name == 'push' }}
     steps:
     - uses: actions/setup-java@v6.3.0
       with:
@@ -92,6 +91,7 @@ jobs:
       run: ./.github/gen_doc.sh
     - name: Push to gh-pages
       uses: JamesIves/github-pages-deploy-action@v4.9.0
+      if: ${{ github.repository_owner == 'atnos-org' && github.ref == 'refs/heads/master' && github.event_name == 'push' }}
       with:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         BRANCH: gh-pages
