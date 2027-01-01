@@ -5,7 +5,7 @@ Global / concurrentRestrictions += Tags.limit(NativeTags.Link, 1)
 
 lazy val specs2Version = Def.setting("4.23.0")
 lazy val twitterUtilVersion = "24.2.0"
-lazy val doobieVersion = "0.13.4"
+lazy val doobieVersion = "1.0.0"
 
 enablePlugins(BuildInfoPlugin)
 
@@ -416,7 +416,7 @@ lazy val prompt = ThisBuild / shellPrompt := { state =>
   (if (name == "eff") "" else name) + "> "
 }
 
-lazy val doobieJvm = Seq("org.tpolecat" %% "doobie-core" % doobieVersion, "org.tpolecat" %% "doobie-h2" % doobieVersion % "test")
+lazy val doobieJvm = Seq("org.typelevel" %% "doobie-core" % doobieVersion, "org.typelevel" %% "doobie-h2" % doobieVersion % "test")
 
 lazy val specs2 = Def.setting(
   Seq(
