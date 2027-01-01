@@ -1,9 +1,9 @@
 package org.atnos.eff.addon.doobie
 
 import cats.effect.*
-import doobie.*
-import doobie.free.connection
-import doobie.implicits.*
+import org.typelevel.doobie.*
+import org.typelevel.doobie.free.connection
+import org.typelevel.doobie.implicits.*
 import org.atnos.eff.Eff
 import org.atnos.eff.Fx
 import org.atnos.eff.Specs2Compat

@@ -1,6 +1,6 @@
 package org.atnos.eff.syntax.addon
 
-import _root_.doobie.Transactor
+import org.typelevel.doobie.Transactor
 import _root_.doobie.free.connection.ConnectionIO
 import cats.effect.Bracket
 import org.atnos.eff.*

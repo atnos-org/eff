@@ -2,14 +2,14 @@ package org.atnos.eff.addon.doobie
 
 import cats.effect.*
 import cats.syntax.all.*
-import doobie.free.connection.ConnectionIO
-import doobie.free.connection.close
-import doobie.free.connection.commit
-import doobie.free.connection.delay
-import doobie.free.connection.rollback
-import doobie.free.connection.setAutoCommit
-import doobie.util.transactor.Strategy
-import doobie.util.transactor.Transactor
+import org.typelevel.doobie.free.connection.ConnectionIO
+import org.typelevel.doobie.free.connection.close
+import org.typelevel.doobie.free.connection.commit
+import org.typelevel.doobie.free.connection.delay
+import org.typelevel.doobie.free.connection.rollback
+import org.typelevel.doobie.free.connection.setAutoCommit
+import org.typelevel.doobie.util.transactor.Strategy
+import org.typelevel.doobie.util.transactor.Transactor
 import java.util.concurrent.Executors
 import org.h2.jdbcx.JdbcConnectionPool
 import scala.concurrent.ExecutionContext
