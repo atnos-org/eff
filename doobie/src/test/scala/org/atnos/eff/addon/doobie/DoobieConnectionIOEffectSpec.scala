@@ -1,9 +1,7 @@
 package org.atnos.eff.addon.doobie
 
 import cats.effect.*
-import doobie.*
-import doobie.free.connection
-import doobie.implicits.*
+import cats.effect.unsafe.implicits.global
 import org.atnos.eff.Eff
 import org.atnos.eff.Fx
 import org.atnos.eff.syntax.addon.doobie.given
@@ -11,6 +9,9 @@ import org.atnos.eff.syntax.eff.given
 import org.specs2.Specification
 import org.specs2.matcher.ThrownExpectations
 import org.specs2.matcher.ValueCheck
+import org.typelevel.doobie.*
+import org.typelevel.doobie.free.connection
+import org.typelevel.doobie.implicits.*
 
 class DoobieConnectionIOEffectSpec extends Specification with ThrownExpectations {
   def is = sequential ^ s2"""
@@ -23,8 +24,6 @@ class DoobieConnectionIOEffectSpec extends Specification with ThrownExpectations
     in strategy.oops            $t5
     in strategy.always          $t6
 """
-
-  given ContextShift[IO] = IO.contextShift(ExecutionContexts.synchronous)
 
   type Stack = Fx.fx2[ConnectionIO, IO]
 

@@ -3,7 +3,7 @@ import org.scalajs.jsenv.nodejs._
 Global / concurrentRestrictions += Tags.limit(NativeTags.Link, 1)
 
 lazy val specs2Version = "4.23.0"
-lazy val doobieVersion = "0.13.4"
+lazy val doobieVersion = "1.0.0"
 val Scala3 = "3.9.0"
 val scalaVersions = Seq(Scala3)
 val defaultAxis = VirtualAxis.scalaABIVersion(Scala3)
@@ -32,7 +32,6 @@ val effDoc = project
   .enablePlugins(BuildInfoPlugin)
   .dependsOn(
     all.jvm(Scala3) % "test->test;compile->compile",
-    doobie.jvm(Scala3),
     monix.jvm(Scala3),
     scalaz.jvm(Scala3),
   )
@@ -305,7 +304,7 @@ lazy val prompt = ThisBuild / shellPrompt := { state =>
   (if (name == "eff") "" else name) + "> "
 }
 
-lazy val doobieJvm = Seq("org.tpolecat" %% "doobie-core" % doobieVersion, "org.tpolecat" %% "doobie-h2" % doobieVersion % "test")
+lazy val doobieJvm = Seq("org.typelevel" %% "doobie-core" % doobieVersion, "org.typelevel" %% "doobie-h2" % doobieVersion % "test")
 
 lazy val specs2 = Def.setting(
   Seq(

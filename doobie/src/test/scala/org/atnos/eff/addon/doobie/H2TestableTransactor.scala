@@ -2,16 +2,16 @@ package org.atnos.eff.addon.doobie
 
 import cats.effect.*
 import cats.syntax.all.*
-import doobie.free.connection.ConnectionIO
-import doobie.free.connection.close
-import doobie.free.connection.commit
-import doobie.free.connection.delay
-import doobie.free.connection.rollback
-import doobie.free.connection.setAutoCommit
-import doobie.util.transactor.Strategy
-import doobie.util.transactor.Transactor
 import java.util.concurrent.Executors
 import org.h2.jdbcx.JdbcConnectionPool
+import org.typelevel.doobie.free.connection.ConnectionIO
+import org.typelevel.doobie.free.connection.close
+import org.typelevel.doobie.free.connection.commit
+import org.typelevel.doobie.free.connection.delay
+import org.typelevel.doobie.free.connection.rollback
+import org.typelevel.doobie.free.connection.setAutoCommit
+import org.typelevel.doobie.util.transactor.Strategy
+import org.typelevel.doobie.util.transactor.Transactor
 import scala.concurrent.ExecutionContext
 
 object H2TestableTransactor {
@@ -26,7 +26,7 @@ object H2TestableTransactor {
     def registerAlways(): Unit = calls :+= "always"
   }
 
-  def create[M[_]: ContextShift](
+  def create[M[_]](
     url: String = "jdbc:h2:mem:test;DB_CLOSE_DELAY=-1",
     user: String = "sa",
     pass: String = "",
@@ -42,9 +42,7 @@ object H2TestableTransactor {
 
     val ec = ExecutionContext.fromExecutorService(Executors.newCachedThreadPool)
 
-    val blocker = Blocker.liftExecutionContext(ec)
-
-    val pre = Transactor.fromDataSource.apply(pool, ec, blocker)
+    val pre = Transactor.fromDataSource[M](pool, ec)
 
     val t = pre.copy(
       connect0 = con => pre.connect(con).evalTap(async.pure(_) <* async.pure(c.registerConnection())),
