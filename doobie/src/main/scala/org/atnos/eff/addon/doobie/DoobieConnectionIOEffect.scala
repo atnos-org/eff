@@ -1,13 +1,13 @@
 package org.atnos.eff.addon.doobie
 
-import org.typelevel.doobie.Transactor
-import _root_.doobie.free.connection.ConnectionIO
-import cats.effect.Bracket
+import cats.effect.kernel.MonadCancelThrow
 import cats.syntax.all.*
 import cats.~>
 import java.sql.Connection
 import org.atnos.eff.*
 import org.atnos.eff.eff.*
+import org.typelevel.doobie.Transactor
+import org.typelevel.doobie.free.connection.ConnectionIO
 
 trait DoobieConnectionIOTypes {
   type _connectionIO[R] = ConnectionIO |= R
@@ -23,7 +23,11 @@ trait DoobieConnectionIOInterpretation extends DoobieConnectionIOTypes {
 
   def runConnectionIO[R, U, F[_], A](
     e: Eff[R, A]
-  )(t: Transactor[F])(using mc: Member.Aux[ConnectionIO, R, U], mf: F /= U, me: Bracket[F, Throwable]): Eff[U, A] = {
+  )(t: Transactor[F])(using
+    mc: Member.Aux[ConnectionIO, R, U],
+    mf: F /= U,
+    me: MonadCancelThrow[F]
+  ): Eff[U, A] = {
 
     def getConnection: Eff[U, Connection] =
       send[F, U, Connection](t.connect(t.kernel).allocated.map(_._1))

@@ -32,7 +32,6 @@ val effDoc = project
   .enablePlugins(BuildInfoPlugin)
   .dependsOn(
     all.jvm(Scala3) % "test->test;compile->compile",
-    doobie.jvm(Scala3),
     monix.jvm(Scala3),
     scalaz.jvm(Scala3),
   )
